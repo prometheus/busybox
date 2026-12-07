@@ -43,31 +43,28 @@ tag:
 .PHONY: manifest
 manifest:
 	# Manifest for "ulibc"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest create -a "$(REPOSITORY)/$(NAME):uclibc" \
+	docker buildx imagetools create -t "$(REPOSITORY)/$(NAME):uclibc" \
 		"$(REPOSITORY)/$(NAME)-linux-amd64:uclibc" \
 		"$(REPOSITORY)/$(NAME)-linux-armv7:uclibc" \
 		"$(REPOSITORY)/$(NAME)-linux-arm64:uclibc" \
 		"$(REPOSITORY)/$(NAME)-linux-riscv64:uclibc"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest push "$(REPOSITORY)/$(NAME):uclibc"
 
 	# Manifest for "glibc"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest create -a "$(REPOSITORY)/$(NAME):glibc" \
+	docker buildx imagetools create -t "$(REPOSITORY)/$(NAME):glibc" \
 		"$(REPOSITORY)/$(NAME)-linux-amd64:glibc" \
 		"$(REPOSITORY)/$(NAME)-linux-armv7:glibc" \
 		"$(REPOSITORY)/$(NAME)-linux-arm64:glibc" \
 		"$(REPOSITORY)/$(NAME)-linux-ppc64le:glibc" \
 		"$(REPOSITORY)/$(NAME)-linux-s390x:glibc"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest push "$(REPOSITORY)/$(NAME):glibc"
 
 	# Manifest for "latest"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest create -a "$(REPOSITORY)/$(NAME):latest" \
+	docker buildx imagetools create -t "$(REPOSITORY)/$(NAME):latest" \
 		"$(REPOSITORY)/$(NAME)-linux-amd64:latest" \
 		"$(REPOSITORY)/$(NAME)-linux-armv7:latest" \
 		"$(REPOSITORY)/$(NAME)-linux-arm64:latest" \
 		"$(REPOSITORY)/$(NAME)-linux-ppc64le:latest" \
 		"$(REPOSITORY)/$(NAME)-linux-riscv64:latest" \
 		"$(REPOSITORY)/$(NAME)-linux-s390x:latest"
-	DOCKER_CLI_EXPERIMENTAL=enabled docker manifest push "$(REPOSITORY)/$(NAME):latest"
 
 .PHONY: push
 push:
